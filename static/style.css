@@ -1,0 +1,235 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#050816;
+    overflow:hidden;
+    position:relative;
+}
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.6;
+    z-index:0;
+}
+
+body::before{
+    background:radial-gradient(circle, #7c3aed, transparent 60%);
+    top:-120px;
+    left:-120px;
+}
+
+body::after{
+    background:radial-gradient(circle, #2563eb, transparent 60%);
+    bottom:-120px;
+    right:-120px;
+}
+
+.wrapper{
+    position:relative;
+    z-index:1;
+    width:900px;
+    display:flex;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    backdrop-filter:blur(20px);
+}
+
+.left-panel{
+    flex:1;
+    padding:60px;
+    background:linear-gradient(135deg, rgba(124,58,237,0.8), rgba(37,99,235,0.8));
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+}
+
+.left-panel h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.left-panel p{
+    font-size:18px;
+    opacity:0.9;
+    line-height:1.6;
+}
+
+.right-panel{
+    flex:1;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(25px);
+    padding:60px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.container h1{
+    margin-bottom: 10px;
+}
+
+.form-box{
+    width:100%;
+    max-width:320px;
+    animation:fadeUp 0.8s ease;
+}
+
+.form-box h2{
+    color:black;
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+.input-box{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.05);
+    color:white;
+    outline:none;
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.6);
+}
+
+input:focus{
+    border-color:#7c3aed;
+    box-shadow:0 0 18px rgba(124,58,237,0.4);
+    transform:scale(1.02);
+}
+.password-box{
+    position:relative;
+}
+
+.password-box input{
+    padding-right:50px;
+}
+
+.toggle-password{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:18px;
+    color:rgba(255,255,255,0.8);
+    user-select:none;
+    transition:0.3s;
+}
+
+.toggle-password:hover{
+    color:white;
+    transform:translateY(-50%) scale(1.1);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg, #7c3aed, #2563eb);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 30px rgba(124,58,237,0.4);
+}
+
+button:active{
+    transform:scale(0.97);
+}
+
+.container{
+    width:380px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.1);
+    text-align:center;
+    z-index:1;
+    color:white;
+    animation:fadeUp 0.7s ease;
+}
+
+.success-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:rgba(34,197,94,0.15);
+    border:1px solid rgba(34,197,94,0.4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    animation:pop 0.8s ease;
+}
+
+.success-text{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.error-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:rgba(239,68,68,0.15);
+    border:1px solid rgba(239,68,68,0.4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}

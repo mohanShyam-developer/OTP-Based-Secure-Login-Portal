@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Enter OTP</h1>
+
+        <form action="/verify_otp" method="POST">
+
+            <div class="input-box">
+                <input 
+                    type="text" 
+                    name="otp" 
+                    placeholder="Enter OTP"
+                    required
+                >
+            </div>
+
+            <button type="submit">
+                Verify OTP
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
